@@ -190,10 +190,9 @@ async def validation_exception_handler(
     )
 
 
-@app.exception_handler(TopicDataSchemaError)
 @app.exception_handler(OhsomeApiError)
 async def custom_exception_handler(
-    _: Request, exception: TopicDataSchemaError | OhsomeApiError
+    _: Request, exception: OhsomeApiError
 ):
     """Exception handler for custom exceptions."""
     return JSONResponse(
