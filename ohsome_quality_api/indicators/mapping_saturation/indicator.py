@@ -198,7 +198,7 @@ class MappingSaturation(BaseIndicator):
             + getattr(self.templates.label_description, self.result.label)
         )
 
-    def create_figure(self) -> None:
+    def _build_figure(self) -> None:
         if self.result.label == "undefined" and self.best_fit is None:
             if not self.fitted_models and self.check_edge_cases() == "":
                 self.result.description = _(
@@ -249,13 +249,7 @@ class MappingSaturation(BaseIndicator):
                 )
                 fig.update_yaxes(range=[min(self.values), y_max * 1.05])
 
-        fig.update_layout(
-            title_text="Mapping Saturation",
-            # extra top margin reserves space for the logo outside the plot
-            # area, since the OSM data curve can decline (e.g. mass deletions)
-            # and pass through any fixed in-plot corner
-            margin=dict(t=90),
-        )
+        fig.update_layout(title_text="Mapping Saturation")
         fig.update_xaxes(
             title_text=_("Date"),
             ticks="outside",
@@ -276,8 +270,6 @@ class MappingSaturation(BaseIndicator):
         fig.update_layout(showlegend=True)
         # fixed legend, because we do not expect high contributions in 2008
         fig.update_legends(x=0.02, y=0.85, bgcolor="rgba(255,255,255,0.66)")
-
-        add_logo(fig, x=0.99, y=1.12, xanchor="right", yanchor="bottom", sizex=0.1)
 
         raw = fig.to_dict()
         raw["layout"].pop("template")  # remove boilerplate
