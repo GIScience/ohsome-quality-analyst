@@ -15,7 +15,6 @@ from ohsome_quality_api.indicators.base import BaseIndicator
 from ohsome_quality_api.indicators.mapping_saturation import models
 from ohsome_quality_api.ohsome_api import client as ohsome_api_client
 from ohsome_quality_api.topics.models import Topic
-from ohsome_quality_api.utils.figures import add_logo
 
 logger = logging.getLogger(__name__)
 
