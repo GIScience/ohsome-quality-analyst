@@ -248,7 +248,7 @@ class LandCoverThematicAccuracy(BaseIndicator):
             # place next to (right of) the legend instead of the default corner
             annotation.update(
                 {
-                    "x": 0.72,
+                    "x": 0.45,
                     "y": 0.15,
                     "xanchor": "left",
                     "yanchor": "middle",
