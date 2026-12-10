@@ -69,7 +69,6 @@ from ohsome_quality_api.topics.definitions import (
 )
 from ohsome_quality_api.utils.exceptions import (
     OhsomeApiError,
-    TopicDataSchemaError,
 )
 from ohsome_quality_api.utils.helper import (
     get_project_root,
@@ -190,11 +189,8 @@ async def validation_exception_handler(
     )
 
 
-@app.exception_handler(TopicDataSchemaError)
 @app.exception_handler(OhsomeApiError)
-async def custom_exception_handler(
-    _: Request, exception: TopicDataSchemaError | OhsomeApiError
-):
+async def custom_exception_handler(_: Request, exception: OhsomeApiError):
     """Exception handler for custom exceptions."""
     return JSONResponse(
         status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,

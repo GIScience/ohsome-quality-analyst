@@ -40,9 +40,3 @@ class Topic(BaseTopic, validate_assignment=True):
     indicators: list[str]
     source: str | None = None
     ratio_filter: str | None = None
-
-
-class TopicData(BaseTopic):
-    """Includes the data associated with the topic."""
-
-    data: dict

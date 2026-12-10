@@ -1,5 +1,13 @@
 # Changelog
 
+## Current Main
+
+### Other Changes
+
+* refactor: remove topic data model ([#987])
+
+[#987]: https://github.com/GIScience/ohsome-quality-api/pull/978
+
 ## 2.2.0
 
 ### New Features

@@ -14,7 +14,7 @@ from ohsome_quality_api.definitions import Color
 from ohsome_quality_api.indicators.base import BaseIndicator
 from ohsome_quality_api.indicators.mapping_saturation import models
 from ohsome_quality_api.ohsome_api import client as ohsome_api_client
-from ohsome_quality_api.topics.models import Topic, TopicData
+from ohsome_quality_api.topics.models import Topic
 
 logger = logging.getLogger(__name__)
 
@@ -53,7 +53,7 @@ class MappingSaturation(BaseIndicator):
 
     def __init__(
         self,
-        topic: Topic | TopicData,
+        topic: Topic,
         feature: Feature,
         time_range: str = "2008-01-01//P1M",
         clipped: bool = False,
@@ -86,12 +86,6 @@ class MappingSaturation(BaseIndicator):
         }
 
     async def preprocess(self):
-        if isinstance(self.topic, TopicData):
-            for item in self.topic.data["result"]:
-                self.values.append(item["value"])
-                self.timestamps.append(isoparse(item["timestamp"]))
-            return
-
         raw = await ohsome_api_client.metadata()
         latest_timestamp = datetime.fromisoformat(raw["temporalExtent"]["end"])
         end = latest_timestamp.strftime("%Y-%m-01")
@@ -259,20 +253,18 @@ class MappingSaturation(BaseIndicator):
             title_text=_("Date"),
             ticks="outside",
         )
-        if isinstance(self.topic, TopicData):
-            fig.update_yaxes(title_text=_("Value"))
-        else:
-            aggregation_type_mapping = {
-                "area": _("Area"),
-                "count": _("Count"),
-                "length": _("Length"),
-                "perimeter": _("Perimeter"),
-                "area/density": _("Density"),
-            }
 
-            fig.update_yaxes(
-                title_text=aggregation_type_mapping[self.topic.aggregation_type]
-            )
+        aggregation_type_mapping = {
+            "area": _("Area"),
+            "count": _("Count"),
+            "length": _("Length"),
+            "perimeter": _("Perimeter"),
+            "area/density": _("Density"),
+        }
+
+        fig.update_yaxes(
+            title_text=aggregation_type_mapping[self.topic.aggregation_type]
+        )
 
         fig.update_layout(showlegend=True)
         # fixed legend, because we do not expect high contributions in 2008
