@@ -5,8 +5,10 @@
 ### Other Changes
 
 * refactor: remove topic data model ([#987])
+* add attributes for the bridge topics ([#1055])
 
 [#987]: https://github.com/GIScience/ohsome-quality-api/pull/978
+[#1055]: https://github.com/GIScience/ohsome-quality-api/pull/1055
 
 ## 2.2.0
 
