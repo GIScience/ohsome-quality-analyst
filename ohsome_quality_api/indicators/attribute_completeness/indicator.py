@@ -15,6 +15,7 @@ from ohsome_quality_api.attributes.definitions import (
 from ohsome_quality_api.indicators.base import BaseIndicator
 from ohsome_quality_api.ohsome_api import client as ohsome_api_client
 from ohsome_quality_api.topics.models import Topic
+from ohsome_quality_api.utils.figure_helpers import watermark_annotation_gauge
 
 logger = logging.getLogger(__name__)
 
@@ -214,16 +215,7 @@ class AttributeCompleteness(BaseIndicator):
         self.result.figure = raw
 
     def _watermark_annotation(self) -> dict:
-        annotation = super()._watermark_annotation()
-        annotation.update(
-            {
-                "x": 0.5,
-                "y": 0.02,
-                "xanchor": "center",
-                "yanchor": "top",
-            }
-        )
-        return annotation
+        return watermark_annotation_gauge(super()._watermark_annotation())
 
     def compute_units_for_all_and_matched(self) -> tuple[str, str]:
         assert self.absolute_value_1 is not None  # noqa
