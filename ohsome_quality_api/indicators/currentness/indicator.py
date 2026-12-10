@@ -311,11 +311,13 @@ class Currentness(BaseIndicator):
                 dict(dtickrange=[0.01, 0.1], value=".0%"),
                 dict(dtickrange=[0.1, None], value=".0%"),
             ],
+            tickmode="auto",
             secondary_y=False,
         )
         fig.update_yaxes(
             title_text=_("Features ") + yaxes_unit,
             tickformat=".",
+            tickmode="auto",
             secondary_y=True,
             griddash="dash",
         )
