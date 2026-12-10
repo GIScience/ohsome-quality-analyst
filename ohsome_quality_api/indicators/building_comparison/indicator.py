@@ -19,6 +19,9 @@ from ohsome_quality_api.definitions import Color, get_attribution
 from ohsome_quality_api.geodatabase import client as db_client
 from ohsome_quality_api.indicators.base import BaseIndicator
 from ohsome_quality_api.topics.models import Topic
+from ohsome_quality_api.utils.figure_helpers import (
+    watermark_annotation_comparison_indicator,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -284,16 +287,9 @@ class BuildingComparison(BaseIndicator):
         self.result.figure = raw
 
     def _watermark_annotation(self) -> dict:
-        annotation = super()._watermark_annotation()
-        annotation.update(
-            {
-                "xref": "paper",
-                "x": 0.5,
-                "xanchor": "center",
-                "yshift": -15,
-            }
+        return watermark_annotation_comparison_indicator(
+            super()._watermark_annotation()
         )
-        return annotation
 
     def check_major_edge_cases(self, dataset: str) -> str:
         """If edge case is present return description if not return empty string."""

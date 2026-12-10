@@ -167,12 +167,7 @@ class BaseIndicator(metaclass=ABCMeta):
         layout.setdefault("annotations", []).append(self._watermark_annotation())
 
     def _watermark_annotation(self) -> dict:
-        """Return the "Powered by HeiGIT" annotation.
-
-        Overwrite in a subclass to place the watermark elsewhere on the
-        figure if the default bottom-right corner collides with the
-        indicator's own figure elements.
-        """
+        """Return the "Powered by HeiGIT" annotation."""
         return {
             "text": "Powered by HeiGIT",
             "xref": "paper",
