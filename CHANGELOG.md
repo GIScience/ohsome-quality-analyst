@@ -6,9 +6,11 @@
 
 * refactor: remove topic data model ([#987])
 * add attributes for the bridge topics ([#1055])
+* add watermarks to indicator plots ([#1059])
 
 [#987]: https://github.com/GIScience/ohsome-quality-api/pull/978
 [#1055]: https://github.com/GIScience/ohsome-quality-api/pull/1055
+[#1059]: https://github.com/GIScience/ohsome-quality-api/pull/1059
 
 ## 2.2.0
 
