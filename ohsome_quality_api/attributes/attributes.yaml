@@ -433,11 +433,29 @@ bridges_all_ways:
     name: Name
     description: Name of the bridge or of the way crossing it.
     filter: name=*
-  height:
-    name: Height
-    description: Height of the bridge.
-    filter: height=*
   width:
     name: Width
     description: Width of the bridge.
     filter: width=*
+  max_weight:
+    name: Maximum Weight
+    description: Maximum allowed weight to travel across the bridge.
+    filter: >-
+      maxweight=* or maxweight:signed=* or maxweight:hgv=* or maxweightrating=*
+      or maxweightrating:hgv=* or maxweight:forward=* or maxweight:backward=*
+
+bridges_cars:
+  name:
+    name: Name
+    description: Name of the bridge or of the way crossing it.
+    filter: name=*
+  width:
+    name: Width
+    description: Width of the bridge.
+    filter: width=*
+  max_weight:
+    name: Maximum Weight
+    description: Maximum allowed weight to travel across the bridge.
+    filter: >-
+      maxweight=* or maxweight:signed=* or maxweight:hgv=* or maxweightrating=*
+      or maxweightrating:hgv=* or maxweight:forward=* or maxweight:backward=*
