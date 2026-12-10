@@ -148,4 +148,3 @@ cython_debug/
 /config/*
 !/config/sample.config.yaml
 /tests/*/fixtures/approved/*.received.txt
-/regression-tests/report/
